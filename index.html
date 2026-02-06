@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ghita 💗</title>
+
+<style>
+body{
+  margin:0;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family: Arial, sans-serif;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+#startScreen{
+  position:absolute;
+}
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+#lyrics{
+  font-size:26px;
+  max-width:90%;
+  line-height:1.6;
+  opacity:1;
+  transition:0.3s;
+}
+
+/* قلوب واسم Ghita متحرك */
+.floating{
+  position:absolute;
+  font-size:24px;
+  animation:float 4s linear forwards;
+  opacity:.85;
+}
+
+@keyframes float{
+  0%{transform:translateY(0) scale(1)}
+  100%{transform:translateY(-500px) scale(1.6);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">
+  <h1>اضغطي يا حلوة 😊💗</h1>
+  <button onclick="startSong()">ابدئي</button>
+</div>
+
+<div id="lyrics"></div>
+
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+const lines = [
+"اوعديني ان انتي تبقي زي ظلي متبعديش 🫂",
+"كل صعب عليا عدى وانت جنبي مهزنيش✨💗",
+"الوحيده اللي في حياتي تفهميني ✨💗",
+"واللي بيها وليها عمري الجاي هعيش💍🫂",
+"انتي نفسك كنت حلمي في يوم حلمتوا🎀🐼",
+"ضللت اعافر في الحياه لغايه ما طلتوا 😍💗",
+"وانت زي ما ك انتي واقفه في ضهري سنده 💘💎",
+"هتسنديني وهعمل اكتر من اللي عملته 💟🧸",
+"انت نفسك كنت حلمي في يوم حلمتوااا 🌙💋",
+"فضلت عافر في الحياه لغايه ما طلته 🫂🎀",
+"وانت زي ما كنتي واقفه في ضهر سنده 🐥💗",
+"هتسند ديني وهعمل اكتر من اللي عملته💗💗💗💗😍"
+];
+
+const finalMsg = "It's a simple thing, but I'm trying to be a good person to you 💗💗😊";
+
+function startSong(){
+  document.getElementById("startScreen").style.display="none";
+  const song = document.getElementById("song");
+  const lyrics = document.getElementById("lyrics");
+
+  let i = 0;
+
+  song.play();
+
+  function showLine(){
+    if(i < lines.length){
+      lyrics.style.opacity = 0;
+      setTimeout(()=>{
+        lyrics.innerText = lines[i];
+        lyrics.style.opacity = 1;
+        createFloating();
+      },0); // تظهر مباشرة بدون أي تأخير
+      i++;
+      setTimeout(showLine, 4000); // كل جملة 4 ثواني
+    }else{
+      lyrics.style.opacity = 0;
+      setTimeout(()=>{
+        lyrics.innerText = finalMsg;
+        lyrics.style.opacity = 1;
+        createFloating();
+      },300);
+    }
+  }
+
+  showLine();
+}
+
+// دالة إنشاء قلوب واسم Ghita متحرك
+function createFloating(){
+  for(let i=0;i<6;i++){
+    setTimeout(()=>{
+      const f=document.createElement("div");
+      f.className="floating";
+      f.innerHTML=Math.random() > 0.5 ? "💗" : "Ghita 💗"; // إما قلب أو الاسم
+      f.style.left=Math.random()*100+"vw";
+      f.style.bottom="-20px";
+      document.body.appendChild(f);
+      setTimeout(()=>f.remove(),4000);
+    },i*200);
+  }
+}
+</script>
+
+</body>
+</html>
